@@ -56,7 +56,6 @@ import com.example.turnipcrossing.ui.viewmodel.HomeViewModel
 import com.example.turnipcrossing.ui.viewmodel.turnipViewModel
 import com.example.turnipcrossing.util.formatIsoDate
 import java.io.File
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Composable
@@ -312,9 +311,7 @@ private fun countPeriodLabel(span: CountSpan, window: CountWindow?): String? {
     val locale = Locale.getDefault()
     return when (span) {
         CountSpan.YEAR -> window.start.year.toString()
-        CountSpan.MONTH -> window.start.format(
-            DateTimeFormatter.ofPattern("uuuu MMM").withLocale(locale),
-        )
+        CountSpan.MONTH -> "${window.start.year}/${window.start.monthValue}"
         CountSpan.ALL -> null
         CountSpan.WEEK, CountSpan.RANGE -> stringResource(
             R.string.period_range,

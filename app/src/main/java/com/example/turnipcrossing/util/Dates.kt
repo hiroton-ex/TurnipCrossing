@@ -14,7 +14,9 @@ fun pickerMillisToLocalDate(millis: Long): LocalDate =
 
 fun formatIsoDate(iso: String, locale: Locale): String {
     val date = runCatching { LocalDate.parse(iso) }.getOrNull() ?: return iso
-    return date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+    return runCatching {
+        date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+    }.getOrDefault(iso)
 }
 
 fun normalizeXUsername(raw: String): String = raw.trim().removePrefix("@").trim()
