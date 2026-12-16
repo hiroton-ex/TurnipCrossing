@@ -16,7 +16,7 @@ Turnip Crossing ではあつまれ どうぶつの森におけるカブ厳選を
 ## 動作環境
 Galaxy S25 (SM-S931N) にて動作確認
 
-Android 8.0.0 (API 27)　以上が必要
+Android 8.0.0 (API 26)　以上が必要
 
 ## スクリーンショット
 <img width="540" height="1170" alt="Screenshot_20261216_162758_Turnip Crossing" src="https://github.com/user-attachments/assets/ac00fafd-2e36-4b0f-a74f-cc8ee5a09657" /> <img width="540" height="1170" alt="Screenshot_20261216_163245_Turnip Crossing" src="https://github.com/user-attachments/assets/210a539b-4a12-49ed-9018-462d4bec08a8" />
