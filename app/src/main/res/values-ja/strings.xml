@@ -209,4 +209,5 @@
     <string name="missing_record">"この記録は見つかりません。"</string>
     <string name="local_only">"データはこの端末だけに保存されます。"</string>
     <string name="version_label">"バージョン %1$s"</string>
+    <string name="check_updates">"アップデートを確認"</string>
 </resources>

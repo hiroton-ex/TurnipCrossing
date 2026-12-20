@@ -209,4 +209,5 @@
     <string name="missing_record">"Este registro ya no está disponible."</string>
     <string name="local_only">"Todo se guarda en este dispositivo."</string>
     <string name="version_label">"Versión %1$s"</string>
+    <string name="check_updates">"Buscar actualizaciones"</string>
 </resources>

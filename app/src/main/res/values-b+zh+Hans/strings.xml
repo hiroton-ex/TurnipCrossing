@@ -209,4 +209,5 @@
     <string name="missing_record">"找不到这条记录。"</string>
     <string name="local_only">"所有数据只保存在这台设备上。"</string>
     <string name="version_label">"版本 %1$s"</string>
+    <string name="check_updates">"检查更新"</string>
 </resources>

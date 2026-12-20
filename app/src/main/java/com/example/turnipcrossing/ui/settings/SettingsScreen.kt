@@ -198,6 +198,10 @@ fun SettingsScreen(onManageGuide: () -> Unit, onDataReset: () -> Unit) {
             Text(stringResource(R.string.about), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.about_body))
             Text(stringResource(R.string.version_label, BuildConfig.VERSION_NAME))
+            OutlinedButton(
+                onClick = { openLink(context, "https://github.com/hiroton-ex/TurnipCrossing/releases") },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.check_updates)) }
             Text(
                 stringResource(R.string.local_only),
                 style = MaterialTheme.typography.bodySmall,
