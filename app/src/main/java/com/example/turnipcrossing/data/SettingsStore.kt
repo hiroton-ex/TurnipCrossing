@@ -1,6 +1,7 @@
 package com.example.turnipcrossing.data
 
 import android.content.Context
+import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,7 +12,8 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
-    val accentId: String = "leaf",
+    val accentId: String = SettingsStore.defaultAccentId(),
+    val accentArgb: Int = SettingsStore.DEFAULT_ACCENT_ARGB,
     val language: String = "",
     val showVisits: Boolean = true,
     val showGuide: Boolean = true,
@@ -31,6 +33,7 @@ class SettingsStore(context: Context) {
 
     fun setTheme(mode: ThemeMode) = update { copy(theme = mode) }
     fun setAccent(id: String) = update { copy(accentId = id) }
+    fun setCustomAccent(argb: Int) = update { copy(accentId = ACCENT_CUSTOM, accentArgb = argb or 0xFF000000.toInt()) }
     fun setShowVisits(value: Boolean) = update { copy(showVisits = value) }
     fun setShowGuide(value: Boolean) = update { copy(showGuide = value) }
     fun setShowLocation(value: Boolean) = update { copy(showLocation = value) }
@@ -59,6 +62,7 @@ class SettingsStore(context: Context) {
         prefs.edit()
             .putString(KEY_THEME, next.theme.name)
             .putString(KEY_ACCENT, next.accentId)
+            .putInt(KEY_ACCENT_ARGB, next.accentArgb)
             .putString(KEY_LANG, next.language)
             .putBoolean(KEY_VISITS, next.showVisits)
             .putBoolean(KEY_GUIDE, next.showGuide)
@@ -78,7 +82,8 @@ class SettingsStore(context: Context) {
         val theme = runCatching { ThemeMode.valueOf(themeName) }.getOrDefault(ThemeMode.SYSTEM)
         return Settings(
             theme = theme,
-            accentId = prefs.getString(KEY_ACCENT, DEFAULT_ACCENT) ?: DEFAULT_ACCENT,
+            accentId = prefs.getString(KEY_ACCENT, null) ?: defaultAccentId(),
+            accentArgb = prefs.getInt(KEY_ACCENT_ARGB, DEFAULT_ACCENT_ARGB),
             language = prefs.getString(KEY_LANG, "") ?: "",
             showVisits = prefs.getBoolean(KEY_VISITS, true),
             showGuide = prefs.getBoolean(KEY_GUIDE, true),
@@ -104,10 +109,17 @@ class SettingsStore(context: Context) {
     }
 
     companion object {
+        fun defaultAccentId(): String =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) ACCENT_DYNAMIC else DEFAULT_ACCENT
+
         const val DEFAULT_ACCENT = "leaf"
+        const val ACCENT_DYNAMIC = "dynamic"
+        const val ACCENT_CUSTOM = "custom"
+        const val DEFAULT_ACCENT_ARGB = 0xFF2F7D4A.toInt()
         private const val PREFS = "turnip_settings"
         private const val KEY_THEME = "theme"
         private const val KEY_ACCENT = "accent"
+        private const val KEY_ACCENT_ARGB = "accent_argb"
         private const val KEY_LANG = "language"
         private const val KEY_VISITS = "show_visits"
         private const val KEY_GUIDE = "show_guide"

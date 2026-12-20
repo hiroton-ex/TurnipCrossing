@@ -22,8 +22,8 @@ android {
         applicationId = "com.example.turnipcrossing"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "V0.1.1"
+        versionCode = 3
+        versionName = "V0.1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -71,6 +71,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.graphics.path)
+    implementation(libs.mlkit.text.recognition)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

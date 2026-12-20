@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import com.example.turnipcrossing.data.ThemeMode
 import com.example.turnipcrossing.ui.AppRoot
 import com.example.turnipcrossing.ui.theme.TurnipCrossingTheme
-import com.example.turnipcrossing.ui.theme.accentColor
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +31,11 @@ class MainActivity : AppCompatActivity() {
                     navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { _ -> dark },
                 )
             }
-            TurnipCrossingTheme(darkTheme = dark, accent = accentColor(settings.accentId)) {
+            TurnipCrossingTheme(
+                darkTheme = dark,
+                accentId = settings.accentId,
+                customArgb = settings.accentArgb,
+            ) {
                 AppRoot()
             }
         }

@@ -17,6 +17,7 @@ import com.example.turnipcrossing.data.AppContainer
 import com.example.turnipcrossing.data.DataArchive
 import com.example.turnipcrossing.data.ImageStore
 import com.example.turnipcrossing.data.SettingsStore
+import com.example.turnipcrossing.data.TurnipLogOcr
 import com.example.turnipcrossing.data.db.GuideEntryEntity
 import com.example.turnipcrossing.data.db.IslandSetEntity
 import com.example.turnipcrossing.data.db.StalkNoteEntity
@@ -31,12 +32,14 @@ import com.example.turnipcrossing.domain.parseBellInput
 import com.example.turnipcrossing.util.normalizeHttpUrl
 import com.example.turnipcrossing.util.normalizeXUsername
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
 sealed interface SaveResult {
@@ -307,7 +310,7 @@ class RecordListViewModel(container: AppContainer) : ViewModel() {
     val activeUserId = container.settings.flow
 }
 
-class StalkEditViewModel(container: AppContainer, private val recordId: Long) : ViewModel() {
+class StalkEditViewModel(private val container: AppContainer, private val recordId: Long) : ViewModel() {
     private val stalks = container.database.stalks()
     private val users = container.database.users()
     private val sets = container.database.islandSets()
@@ -331,6 +334,9 @@ class StalkEditViewModel(container: AppContainer, private val recordId: Long) : 
     var error by mutableStateOf<Int?>(null)
     var ready by mutableStateOf(false)
     var missing by mutableStateOf(false)
+    var readingLog by mutableStateOf(false)
+    var readLogNote by mutableStateOf<Int?>(null)
+    var readLogCount by mutableStateOf(0)
     private var saving = false
 
     init {
@@ -417,6 +423,54 @@ class StalkEditViewModel(container: AppContainer, private val recordId: Long) : 
     fun clearPortal() {
         images.dropIfNew(portalShot)
         portalShot = null
+    }
+
+    fun readLog(uri: Uri) {
+        if (readingLog) return
+        readingLog = true
+        readLogNote = null
+        viewModelScope.launch {
+            val path = try {
+                withContext(Dispatchers.IO) { images.import(uri, "shots") }
+            } catch (_: Exception) {
+                readLogNote = R.string.read_log_failed
+                readingLog = false
+                return@launch
+            }
+            applyLog(path, replacePortal = true)
+        }
+    }
+
+    fun readAttachedLog() {
+        val path = portalShot ?: return
+        if (readingLog) return
+        readingLog = true
+        readLogNote = null
+        viewModelScope.launch { applyLog(path, replacePortal = false) }
+    }
+
+    private suspend fun applyLog(path: String, replacePortal: Boolean) {
+        try {
+            val found = withContext(Dispatchers.Default) { TurnipLogOcr.read(path) }
+            val count = found.count { it != null }
+            if (count == 0) {
+                if (replacePortal) images.dropIfNew(path)
+                readLogNote = R.string.read_log_failed
+            } else {
+                if (replacePortal) {
+                    images.dropIfNew(portalShot)
+                    portalShot = path
+                }
+                prices = prices.mapIndexed { index, old -> found[index]?.toString() ?: old }
+                readLogCount = count
+                readLogNote = R.string.read_log_done
+            }
+        } catch (_: Exception) {
+            if (replacePortal) images.dropIfNew(path)
+            readLogNote = R.string.read_log_failed
+        } finally {
+            readingLog = false
+        }
     }
 
     fun save(onDone: () -> Unit) {

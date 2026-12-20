@@ -22,6 +22,15 @@
     <string name="accent_sea">"바다"</string>
     <string name="accent_rose">"장미"</string>
     <string name="accent_earth">"흙"</string>
+    <string name="accent_dynamic">"Material You"</string>
+    <string name="accent_custom">"사용자 지정"</string>
+    <string name="accent_custom_title">"사용자 지정 색"</string>
+    <string name="accent_hue">"색상"</string>
+    <string name="accent_saturation">"채도"</string>
+    <string name="accent_brightness">"밝기"</string>
+    <string name="accent_palette">"팔레트"</string>
+    <string name="accent_color_code">"색상 코드"</string>
+    <string name="accent_color_code_invalid">"# 없이 또는 #과 함께 16진수 3자리 또는 6자리를 입력하세요"</string>
     <string name="language">"언어"</string>
     <string name="language_system">"시스템 언어"</string>
     <string name="lang_ja">"日本語"</string>
@@ -126,6 +135,11 @@
     <string name="no_visits">"방문 기록이 없습니다."</string>
     <string name="buy_price">"무 구매가"</string>
     <string name="price_pattern">"시세"</string>
+    <string name="read_log">"무 시세 기록 이미지에서 읽기"</string>
+    <string name="read_log_again">"첨부한 이미지에서 읽기"</string>
+    <string name="reading_log">"읽는 중…"</string>
+    <string name="read_log_done">"시세 %1$d개를 읽었습니다"</string>
+    <string name="read_log_failed">"무 시세 기록의 숫자를 읽지 못했습니다"</string>
     <string name="price_hint">"최고가는 입력한 판매가 중 가장 큰 값입니다. 빈칸은 무시되므로 주 중간에도 횟수에 들어갑니다. 구매가는 보통 90–110벨, 판매가는 최대 660벨입니다."</string>
     <string name="location">"장소"</string>
     <string name="shop_screenshot">"너굴 상점 무 가격"</string>

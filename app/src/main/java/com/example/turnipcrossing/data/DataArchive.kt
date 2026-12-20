@@ -294,7 +294,11 @@ class DataArchive(context: Context, private val container: AppContainer) {
         val settings = container.settings
         runCatching { ThemeMode.valueOf(json.optString("theme")) }.getOrNull()?.let(settings::setTheme)
         val accent = json.optString("accent")
-        if (AccentChoices.any { it.id == accent }) settings.setAccent(accent)
+        if (accent == SettingsStore.ACCENT_CUSTOM && json.has("accentArgb")) {
+            settings.setCustomAccent(json.optInt("accentArgb"))
+        } else if (accent == SettingsStore.ACCENT_DYNAMIC || AccentChoices.any { it.id == accent }) {
+            settings.setAccent(accent)
+        }
         if (json.has("language")) settings.setLanguage(json.optString("language"))
         if (json.has("showVisits")) settings.setShowVisits(json.optBoolean("showVisits"))
         if (json.has("showGuide")) settings.setShowGuide(json.optBoolean("showGuide"))
@@ -372,6 +376,7 @@ class DataArchive(context: Context, private val container: AppContainer) {
         return JSONObject()
             .put("theme", current.theme.name)
             .put("accent", current.accentId)
+            .put("accentArgb", current.accentArgb)
             .put("language", current.language)
             .put("showVisits", current.showVisits)
             .put("showGuide", current.showGuide)

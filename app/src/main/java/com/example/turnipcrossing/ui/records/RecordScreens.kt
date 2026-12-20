@@ -236,6 +236,7 @@ fun RecordEditScreen(recordId: Long, onBack: () -> Unit) {
     val days = weekdayLabels()
     val pickShop = rememberImagePicker(vm::onShop)
     val pickPortal = rememberImagePicker(vm::onPortal)
+    val pickLog = rememberImagePicker(vm::readLog)
     val liveMax = PriceRules.maxOf(vm.prices.map { parseBellInput(it) })
     TurnipScreen(
         title = if (recordId == 0L) stringResource(R.string.add_record) else stringResource(R.string.edit),
@@ -274,6 +275,34 @@ fun RecordEditScreen(recordId: Long, onBack: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            androidx.compose.material3.OutlinedButton(
+                onClick = pickLog,
+                enabled = !vm.readingLog,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(if (vm.readingLog) R.string.reading_log else R.string.read_log))
+            }
+            if (vm.portalShot != null) {
+                androidx.compose.material3.TextButton(
+                    onClick = vm::readAttachedLog,
+                    enabled = !vm.readingLog,
+                ) { Text(stringResource(R.string.read_log_again)) }
+            }
+            vm.readLogNote?.let { note ->
+                Text(
+                    if (note == R.string.read_log_done) {
+                        stringResource(note, vm.readLogCount)
+                    } else {
+                        stringResource(note)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (note == R.string.read_log_failed) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+            }
             days.forEachIndexed { index, day ->
                 PricePairRow(
                     day = day,
